@@ -59,7 +59,18 @@
   var contactSuccess = document.getElementById('contact-success');
   var contactError = document.getElementById('contact-error');
   var contactErrorText = document.getElementById('contact-error-text');
+  var contactMailto = document.getElementById('contact-mailto-link');
   var contactSubmit = document.getElementById('contact-submit');
+
+  function fetchWithTimeout(url, options, timeoutMs) {
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, timeoutMs) : null;
+    var opts = Object.assign({}, options, controller ? { signal: controller.signal } : {});
+    return fetch(url, opts).finally(function () {
+      if (timer) window.clearTimeout(timer);
+    });
+  }
+
   if (contactForm && contactSuccess) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -71,40 +82,84 @@
       var topic = (document.getElementById('contact-topic') || {}).value || 'Support';
       var message = (document.getElementById('contact-message') || {}).value || '';
 
+      var subject = 'Reclip Contact: ' + topic;
+      var bodyText = 'Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + message;
+      if (contactMailto) {
+        contactMailto.href =
+          'mailto:owltech.in@gmail.com?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent(bodyText);
+      }
+
       if (contactSubmit) {
         contactSubmit.disabled = true;
         contactSubmit.textContent = 'Sending...';
       }
 
-      fetch('https://formsubmit.co/ajax/owltech.in@gmail.com', {
+      var payload = {
+        name: name,
+        email: email,
+        topic: topic,
+        message: message
+      };
+
+      fetchWithTimeout('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          topic: topic,
-          message: message,
-          _subject: 'Reclip Contact: ' + topic,
-          _replyto: email,
-          _template: 'table'
-        })
-      })
-        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
-        .then(function (result) {
-          if (result.ok && (result.data.success === 'true' || result.data.success === true)) {
-            contactSuccess.hidden = false;
-            contactForm.reset();
-          } else {
-            if (contactErrorText && result.data && result.data.message) {
-              contactErrorText.textContent = result.data.message;
-            }
-            if (contactError) contactError.hidden = false;
-          }
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }, 4500)
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok && data.ok, configured: data.configured !== false, data: data };
+          });
         })
         .catch(function () {
+          return { ok: false, configured: false, data: {} };
+        })
+        .then(function (apiResult) {
+          if (apiResult.ok) {
+            contactSuccess.hidden = false;
+            contactForm.reset();
+            return;
+          }
+          if (apiResult.configured) {
+            throw new Error((apiResult.data && apiResult.data.message) || 'Could not deliver message.');
+          }
+          return fetchWithTimeout('https://formsubmit.co/ajax/owltech.in@gmail.com', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              topic: topic,
+              message: message,
+              _subject: subject,
+              _replyto: email,
+              _template: 'table'
+            })
+          }, 4500)
+            .then(function (res) {
+              return res.json().catch(function () { return {}; }).then(function (data) {
+                return { ok: res.ok && (data.success === 'true' || data.success === true), data: data };
+              });
+            })
+            .then(function (fsResult) {
+              if (fsResult.ok) {
+                contactSuccess.hidden = false;
+                contactForm.reset();
+              } else {
+                throw new Error((fsResult.data && fsResult.data.message) || '');
+              }
+            });
+        })
+        .catch(function (err) {
+          if (contactErrorText && err && err.message && err.name !== 'AbortError' && err.message !== 'Failed to fetch') {
+            contactErrorText.textContent = err.message;
+          }
           if (contactError) contactError.hidden = false;
         })
         .finally(function () {

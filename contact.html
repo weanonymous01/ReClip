@@ -80,9 +80,14 @@
             <span>Message sent. We'll reply to your email shortly.</span>
           </div>
 
-          <div id="contact-error" hidden class="rounded-md bg-surface-subtle border border-outline text-on-surface px-gutter-md py-3 flex items-center gap-gutter-sm font-body text-body-md">
-            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">info</span>
-            <span id="contact-error-text">Could not send right now. Email <a href="mailto:owltech.in@gmail.com" class="text-primary font-medium underline">owltech.in@gmail.com</a> directly.</span>
+          <div id="contact-error" hidden class="rounded-md bg-surface-subtle border border-outline text-on-surface px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">info</span>
+              <span id="contact-error-text">Form relay is currently busy. Click below to send directly to <a href="mailto:owltech.in@gmail.com" class="text-primary font-medium underline">owltech.in@gmail.com</a>.</span>
+            </div>
+            <a id="contact-mailto-link" href="mailto:owltech.in@gmail.com" class="inline-flex items-center px-3.5 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm hover:opacity-90">
+              Open in Email App
+            </a>
           </div>
 
           <form id="contact-form" action="https://formsubmit.co/owltech.in@gmail.com" method="POST" class="flex flex-col gap-gutter-md">
