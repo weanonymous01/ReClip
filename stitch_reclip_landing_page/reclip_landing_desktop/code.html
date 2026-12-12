@@ -1,0 +1,826 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reclip — Stop subscribing. Start creating.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B4BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EEFF',
+        'on-primary-container': '#2200A3',
+        'surface': '#FAFAF8',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F1EF',
+        'on-surface': '#111111',
+        'on-surface-muted': '#5D5F5D',
+        'outline': '#E2E3E1',
+        'outline-strong': '#C6C7C5',
+        'dark-canvas': '#1A1C1B',
+        'on-dark-canvas': '#FFFFFF',
+        'success': '#166534',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin-sm': '20px',
+        'page-margin-lg': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Navbar -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1200px] mx-auto px-page-margin-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="font-headline text-headline-md text-on-surface tracking-tight flex items-center">
+          <span data-design-text-token="headline-md">reclip<span class="text-primary">.</span></span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+          <a href="#features" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Features</a>
+          <a href="#how-it-works" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">How it works</a>
+          <a href="#pricing" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Pricing</a>
+          <a href="#faq" class="font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Get Reclip</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero -->
+      <section class="pt-20 pb-24 px-page-margin-lg">
+        <div class="max-w-[1200px] mx-auto flex flex-col items-center text-center">
+          <h1 class="font-display text-display-lg text-on-surface max-w-3xl text-balance mb-6" data-design-text-token="display-lg">
+            Stop subscribing. Start creating.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-xl text-pretty mb-10" data-design-text-token="body-lg">
+            Turn long videos into short clips with AI, right on your Windows PC.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md mb-4">
+            <!-- COMPONENT: button-primary -->
+            <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Get Reclip for $9.99</span>
+            </a>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="watch-demo-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-7 py-3.5 rounded-md bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Watch demo</span>
+            </button>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-muted mb-16" data-design-text-token="body-sm">
+            One-time payment. Windows 10/11, 64-bit.
+          </p>
+
+          <!-- App Window Mockup -->
+          <div class="w-full bg-surface-card border border-outline rounded-lg shadow-[0_8px_32px_-4px_rgba(17,17,17,0.06)] overflow-hidden text-left">
+            <!-- Window Title Bar -->
+            <div class="h-12 px-gutter-lg border-b border-outline bg-surface-subtle flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-label-md text-on-surface">reclip<span class="text-primary">.</span></span>
+                <span class="text-outline-strong">/</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">podcast_ep_42_master.mp4</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Local AI Ready</span>
+                <div class="flex items-center gap-1.5 pl-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-strong"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Window Workspace: Left Timeline + Right 3 Phone Frames -->
+            <div class="grid grid-cols-12 divide-x divide-outline">
+              <!-- Left: Long Video Timeline -->
+              <div class="col-span-5 p-gutter-lg flex flex-col justify-between gap-gutter-lg bg-surface-card">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm uppercase text-on-surface-muted">Source timeline</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums">48:12</span>
+                  </div>
+
+                  <!-- Source Video Preview Frame (Vector / UI, no stock photo) -->
+                  <div class="aspect-video w-full rounded-md bg-dark-canvas p-gutter-md flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                      <span class="px-2 py-0.5 rounded-sm bg-surface/10 text-on-dark-canvas font-mono text-mono-sm">1920 × 1080</span>
+                      <span class="material-symbols-outlined text-[18px] text-on-dark-canvas opacity-70" aria-hidden="true">subtitles</span>
+                    </div>
+                    <!-- Minimal audio waveform visual -->
+                    <div class="flex items-end justify-center gap-1.5 h-16 px-4">
+                      <span class="w-1.5 h-6 bg-on-dark-canvas/30 rounded-full"></span>
+                      <span class="w-1.5 h-10 bg-on-dark-canvas/40 rounded-full"></span>
+                      <span class="w-1.5 h-14 bg-primary rounded-full"></span>
+                      <span class="w-1.5 h-8 bg-primary rounded-full"></span>
+                      <span class="w-1.5 h-16 bg-primary rounded-full"></span>
+                      <span class="w-1.5 h-12 bg-primary rounded-full"></span>
+                      <span class="w-1.5 h-7 bg-on-dark-canvas/40 rounded-full"></span>
+                      <span class="w-1.5 h-11 bg-on-dark-canvas/30 rounded-full"></span>
+                      <span class="w-1.5 h-5 bg-on-dark-canvas/20 rounded-full"></span>
+                      <span class="w-1.5 h-9 bg-on-dark-canvas/40 rounded-full"></span>
+                      <span class="w-1.5 h-14 bg-primary rounded-full"></span>
+                      <span class="w-1.5 h-10 bg-primary rounded-full"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-on-dark-canvas">
+                      <span class="font-mono text-mono-sm opacity-80 tabular-nums">14:22 / 48:12</span>
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause_circle</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Multi-track Timeline with AI Highlighted Segments -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-on-surface-muted">AI detected 3 moments</span>
+                    <div class="flex items-center gap-1" role="group" aria-label="Clip duration filter">
+                      <button type="button" class="clip-len-btn px-2 py-0.5 rounded-sm bg-primary text-on-primary font-mono text-mono-sm" data-len="30s">30s</button>
+                      <button type="button" class="clip-len-btn px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-muted hover:text-on-surface font-mono text-mono-sm" data-len="45s">45s</button>
+                      <button type="button" class="clip-len-btn px-2 py-0.5 rounded-sm bg-surface-subtle text-on-surface-muted hover:text-on-surface font-mono text-mono-sm" data-len="60s">60s</button>
+                    </div>
+                  </div>
+
+                  <!-- Timeline track -->
+                  <div class="p-gutter-sm rounded-md bg-surface-subtle border border-outline flex flex-col gap-2">
+                    <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-muted tabular-nums">
+                      <span>00:00</span>
+                      <span>16:00</span>
+                      <span>32:00</span>
+                      <span>48:12</span>
+                    </div>
+                    <div class="h-10 w-full rounded-sm bg-surface-card border border-outline relative flex items-center px-2 gap-1.5 overflow-hidden">
+                      <div class="h-6 w-[14%] rounded-sm bg-surface-subtle"></div>
+                      <div class="h-6 w-[18%] rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm overflow-hidden whitespace-nowrap">Clip 1</div>
+                      <div class="h-6 w-[12%] rounded-sm bg-surface-subtle"></div>
+                      <div class="h-6 w-[20%] rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm overflow-hidden whitespace-nowrap">Clip 2</div>
+                      <div class="h-6 w-[10%] rounded-sm bg-surface-subtle"></div>
+                      <div class="h-6 w-[16%] rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center font-mono text-mono-sm overflow-hidden whitespace-nowrap">Clip 3</div>
+                    </div>
+                    <!-- Speech waveform strip -->
+                    <div class="h-5 w-full rounded-sm bg-surface-card border border-outline flex items-center justify-between px-2">
+                      <span class="w-1 h-2 bg-outline-strong rounded-full"></span>
+                      <span class="w-1 h-3 bg-outline-strong rounded-full"></span>
+                      <span class="w-1 h-4 bg-primary rounded-full"></span>
+                      <span class="w-1 h-3 bg-primary rounded-full"></span>
+                      <span class="w-1 h-4 bg-primary rounded-full"></span>
+                      <span class="w-1 h-2 bg-outline-strong rounded-full"></span>
+                      <span class="w-1 h-3 bg-outline-strong rounded-full"></span>
+                      <span class="w-1 h-4 bg-primary rounded-full"></span>
+                      <span class="w-1 h-4 bg-primary rounded-full"></span>
+                      <span class="w-1 h-2 bg-outline-strong rounded-full"></span>
+                      <span class="w-1 h-3 bg-primary rounded-full"></span>
+                      <span class="w-1 h-4 bg-primary rounded-full"></span>
+                      <span class="w-1 h-2 bg-outline-strong rounded-full"></span>
+                      <span class="w-1 h-3 bg-outline-strong rounded-full"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Three Short Clips in Phone Frames -->
+              <div class="col-span-7 p-gutter-lg bg-surface flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-on-surface-muted">Generated short clips (9:16)</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">Auto-timed captions applied</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-gutter-md">
+                  <!-- Phone Frame 1 -->
+                  <div class="bg-surface-card border border-outline rounded-lg p-2.5 shadow-[0_4px_16px_-2px_rgba(17,17,17,0.05)] flex flex-col gap-2">
+                    <div class="aspect-[9/16] w-full rounded-md bg-dark-canvas p-3 flex flex-col justify-between relative">
+                      <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded-full bg-surface-card text-on-surface font-mono text-mono-sm tabular-nums">0:30</span>
+                        <span class="material-symbols-outlined text-[16px] text-on-dark-canvas opacity-70" aria-hidden="true">check_circle</span>
+                      </div>
+                      <div class="flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-full border border-on-dark-canvas/30 flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[20px] text-on-dark-canvas" aria-hidden="true">graphic_eq</span>
+                        </div>
+                      </div>
+                      <div class="bg-surface-card rounded-sm px-2.5 py-2 text-center">
+                        <p class="font-label text-label-sm text-on-surface leading-tight">
+                          &#34;Why local AI beats cloud tools&#34;
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between px-1">
+                      <span class="font-label text-label-sm text-on-surface">Clip 01</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">14:22</span>
+                    </div>
+                  </div>
+
+                  <!-- Phone Frame 2 -->
+                  <div class="bg-surface-card border border-outline rounded-lg p-2.5 shadow-[0_4px_16px_-2px_rgba(17,17,17,0.05)] flex flex-col gap-2">
+                    <div class="aspect-[9/16] w-full rounded-md bg-dark-canvas p-3 flex flex-col justify-between relative">
+                      <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded-full bg-surface-card text-on-surface font-mono text-mono-sm tabular-nums">0:45</span>
+                        <span class="material-symbols-outlined text-[16px] text-on-dark-canvas opacity-70" aria-hidden="true">check_circle</span>
+                      </div>
+                      <div class="flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-full border border-on-dark-canvas/30 flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[20px] text-on-dark-canvas" aria-hidden="true">graphic_eq</span>
+                        </div>
+                      </div>
+                      <div class="bg-surface-card rounded-sm px-2.5 py-2 text-center">
+                        <p class="font-label text-label-sm text-on-surface leading-tight">
+                          &#34;Three cuts in under a minute&#34;
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between px-1">
+                      <span class="font-label text-label-sm text-on-surface">Clip 02</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">26:08</span>
+                    </div>
+                  </div>
+
+                  <!-- Phone Frame 3 -->
+                  <div class="bg-surface-card border border-outline rounded-lg p-2.5 shadow-[0_4px_16px_-2px_rgba(17,17,17,0.05)] flex flex-col gap-2">
+                    <div class="aspect-[9/16] w-full rounded-md bg-dark-canvas p-3 flex flex-col justify-between relative">
+                      <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded-full bg-surface-card text-on-surface font-mono text-mono-sm tabular-nums">0:60</span>
+                        <span class="material-symbols-outlined text-[16px] text-on-dark-canvas opacity-70" aria-hidden="true">check_circle</span>
+                      </div>
+                      <div class="flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-full border border-on-dark-canvas/30 flex items-center justify-center">
+                          <span class="material-symbols-outlined text-[20px] text-on-dark-canvas" aria-hidden="true">graphic_eq</span>
+                        </div>
+                      </div>
+                      <div class="bg-surface-card rounded-sm px-2.5 py-2 text-center">
+                        <p class="font-label text-label-sm text-on-surface leading-tight">
+                          &#34;Zero monthly fees, ever.&#34;
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-center justify-between px-1">
+                      <span class="font-label text-label-sm text-on-surface">Clip 03</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">39:45</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. How it works, 4 steps in a row -->
+      <section id="how-it-works" class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[1200px] mx-auto">
+          <div class="mb-14">
+            <h2 class="font-headline text-headline-lg text-on-surface mb-3" data-design-text-token="headline-lg">
+              How it works
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-xl" data-design-text-token="body-lg">
+              Four steps from raw footage to ready-to-post vertical clips.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Step 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Import</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Drop in a local file or paste a YouTube link.</p>
+            </article>
+
+            <!-- Step 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Analyze</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Local AI finds the strongest moments on your PC.</p>
+            </article>
+
+            <!-- Step 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Customize</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Adjust clip length and style your auto captions.</p>
+            </article>
+
+            <!-- Step 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Export</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Save crisp vertical clips directly to your drive.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Features, 3x2 card grid -->
+      <section id="features" class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[1200px] mx-auto">
+          <div class="mb-14">
+            <h2 class="font-headline text-headline-lg text-on-surface mb-3" data-design-text-token="headline-lg">
+              Features
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-xl" data-design-text-token="body-lg">
+              Everything you need to turn long-form video into short clips, built to run locally.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Feature 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AI moment finding</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Suggests the strongest parts of your video.</p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3 clip lengths</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">30, 45 and 60 seconds.</p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Auto captions</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Timed to the speech.</p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Caption editor</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Change font, size, colour, style and position.</p>
+            </article>
+
+            <!-- Feature 5 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Local processing</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">No uploading your video to a cloud server.</p>
+            </article>
+
+            <!-- Feature 6 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Local projects</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Your files stay on your PC.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Advantages, 3 large columns -->
+      <section class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[1200px] mx-auto">
+          <div class="grid grid-cols-3 gap-12">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">SAVE TIME</span>
+              <p class="font-headline text-headline-md text-on-surface text-pretty" data-design-text-token="headline-md">
+                Skip scrubbing through hours of footage. Reclip finds moments, cuts clips and adds captions for you.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">SAVE MONEY</span>
+              <p class="font-headline text-headline-md text-on-surface text-pretty" data-design-text-token="headline-md">
+                Pay $9.99 once. No monthly fee, no processing credits.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">WORK FASTER</span>
+              <p class="font-headline text-headline-md text-on-surface text-pretty" data-design-text-token="headline-md">
+                Import, generate, edit and export in one app instead of switching tools.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Before and after comparison, two cards -->
+      <section class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[1200px] mx-auto">
+          <div class="mb-14">
+            <h2 class="font-headline text-headline-lg text-on-surface mb-3" data-design-text-token="headline-lg">
+              Before and after
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-xl" data-design-text-token="body-lg">
+              Replace hours of manual timeline work with a single local workflow.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xl items-stretch">
+            <!-- Manual editing -->
+            <article class="bg-surface-card border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="flex items-center justify-between border-b border-outline pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-on-surface-muted" data-design-text-token="headline-md">Manual editing</h3>
+                <span class="material-symbols-outlined text-[22px] text-on-surface-muted" aria-hidden="true">schedule</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px] text-outline-strong shrink-0" aria-hidden="true">remove</span>
+                  <span>Watch everything</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px] text-outline-strong shrink-0" aria-hidden="true">remove</span>
+                  <span>Note timestamps</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px] text-outline-strong shrink-0" aria-hidden="true">remove</span>
+                  <span>Cut</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px] text-outline-strong shrink-0" aria-hidden="true">remove</span>
+                  <span>Caption</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px] text-outline-strong shrink-0" aria-hidden="true">remove</span>
+                  <span>Export one by one</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- With Reclip -->
+            <article class="bg-surface-card border-2 border-primary rounded-lg p-gutter-xl shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-lg">
+              <header class="flex items-center justify-between border-b border-outline pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">With Reclip</h3>
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">bolt</span>
+              </header>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Import</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Review clips</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Adjust captions</span>
+                </li>
+                <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Download</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Cost comparison table -->
+      <section class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[900px] mx-auto">
+          <div class="mb-12 text-center">
+            <h2 class="font-headline text-headline-lg text-on-surface mb-3" data-design-text-token="headline-lg">
+              Cost comparison
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">
+              See how a one-time purchase compares over time.
+            </p>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-card border border-outline rounded-lg overflow-hidden shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-subtle">
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Period</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-muted">
+                    <span data-design-text-token="label-md">Typical $15/month tool</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-primary">
+                    <span data-design-text-token="label-md">Reclip</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">6 months</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">$90</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary tabular-nums">
+                    <span data-design-text-token="label-lg">$9.99</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">12 months</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">$180</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary tabular-nums">
+                    <span data-design-text-token="label-lg">$9.99</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">24 months</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-muted tabular-nums">
+                    <span data-design-text-token="body-md">$360</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-primary tabular-nums">
+                    <span data-design-text-token="label-lg">$9.99</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-muted text-center mt-4" data-design-text-token="body-sm">
+            Illustrative comparison with a hypothetical $15/month subscription.
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. Who it's for -->
+      <section class="py-20 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[1200px] mx-auto flex flex-col items-center text-center gap-gutter-lg">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+            Who it&#39;s for
+          </h2>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md max-w-3xl">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-5 py-2.5 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md shadow-[0_2px_8px_-2px_rgba(17,17,17,0.03)]">
+              <span data-design-text-token="label-md">YouTubers</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-5 py-2.5 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md shadow-[0_2px_8px_-2px_rgba(17,17,17,0.03)]">
+              <span data-design-text-token="label-md">Podcasters</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-5 py-2.5 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md shadow-[0_2px_8px_-2px_rgba(17,17,17,0.03)]">
+              <span data-design-text-token="label-md">Educators</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-5 py-2.5 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md shadow-[0_2px_8px_-2px_rgba(17,17,17,0.03)]">
+              <span data-design-text-token="label-md">Social media managers</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-5 py-2.5 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md shadow-[0_2px_8px_-2px_rgba(17,17,17,0.03)]">
+              <span data-design-text-token="label-md">Agencies</span>
+            </span>
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-5 py-2.5 rounded-full bg-surface-card border border-outline text-on-surface font-label text-label-md shadow-[0_2px_8px_-2px_rgba(17,17,17,0.03)]">
+              <span data-design-text-token="label-md">Faceless creators</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Pricing -->
+      <section id="pricing" class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[480px] mx-auto">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline rounded-lg p-gutter-xl shadow-[0_4px_20px_-2px_rgba(17,17,17,0.04)] flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm border-b border-outline pb-gutter-lg">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Reclip Lifetime
+              </h2>
+              <div class="flex items-baseline gap-gutter-sm">
+                <span class="font-display text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">$9.99</span>
+                <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">once</span>
+              </div>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check</span>
+                <span>AI moment finding</span>
+              </li>
+              <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check</span>
+                <span>30, 45 and 60 second clip lengths</span>
+              </li>
+              <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check</span>
+                <span>Auto captions &amp; caption editor</span>
+              </li>
+              <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check</span>
+                <span>100% local processing on Windows 10/11</span>
+              </li>
+              <li class="flex items-center gap-gutter-md font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">check</span>
+                <span>Local projects, no cloud uploads</span>
+              </li>
+            </ul>
+
+            <footer class="pt-gutter-sm">
+              <button type="button" class="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change">
+                <span data-design-text-token="label-lg">Get Reclip</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10. FAQ accordion -->
+      <section id="faq" class="py-24 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[760px] mx-auto">
+          <h2 class="font-headline text-headline-lg text-on-surface mb-10 text-center" data-design-text-token="headline-lg">
+            FAQ
+          </h2>
+
+          <!-- COMPONENT: accordion-group -->
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+            <details class="group bg-surface-card border border-outline rounded-lg px-gutter-lg py-gutter-md" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span data-design-text-token="title-md">Does it work offline?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Local files are processed offline. YouTube import needs internet.
+                </p>
+              </div>
+            </details>
+
+            <details class="group bg-surface-card border border-outline rounded-lg px-gutter-lg py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span data-design-text-token="title-md">Is it a subscription?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  No, you pay once.
+                </p>
+              </div>
+            </details>
+
+            <details class="group bg-surface-card border border-outline rounded-lg px-gutter-lg py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span data-design-text-token="title-md">What do I need?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  A Windows 10 or 11 64-bit PC. The installer is 433 MB.
+                </p>
+              </div>
+            </details>
+
+            <details class="group bg-surface-card border border-outline rounded-lg px-gutter-lg py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span data-design-text-token="title-md">Can I use any video?</span>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted group-open:rotate-180 transition-transform duration-state-change shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm">
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Only videos you own or have permission to use.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Final call to action -->
+      <section class="py-28 px-page-margin-lg border-t border-outline">
+        <div class="max-w-[760px] mx-auto flex flex-col items-center text-center gap-gutter-lg">
+          <h2 class="font-display text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Own your workflow, not another subscription.
+          </h2>
+          <a href="#pricing" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-8 py-4 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Get Reclip for $9.99</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 12. Footer -->
+    <footer class="border-t border-outline py-10 px-page-margin-lg">
+      <div class="max-w-[1200px] mx-auto flex items-center justify-between gap-gutter-lg">
+        <span class="font-headline text-title-md text-on-surface">reclip<span class="text-primary">.</span></span>
+        <nav aria-label="Footer navigation" class="flex items-center gap-gutter-lg">
+          <a href="#privacy" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Privacy</a>
+          <a href="#terms" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Terms</a>
+          <a href="#refunds" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Refunds</a>
+          <a href="#contact" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Demo Modal -->
+  <div id="demo-modal" class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-lg" hidden>
+    <div class="bg-surface-card border border-outline rounded-lg max-w-lg w-full p-gutter-xl shadow-[0_8px_32px_-4px_rgba(17,17,17,0.12)] flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-on-surface">Reclip Desktop Walkthrough</h3>
+        <button id="close-demo-btn" type="button" aria-label="Close demo" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="aspect-video w-full rounded-md bg-dark-canvas flex flex-col items-center justify-center gap-gutter-sm text-on-dark-canvas p-gutter-lg text-center">
+        <span class="material-symbols-outlined text-[36px] text-primary" aria-hidden="true">play_circle</span>
+        <p class="font-body text-body-md text-on-dark-canvas">Local Windows 10/11 processing preview</p>
+        <p class="font-mono text-mono-sm text-on-dark-canvas/70">Import → AI Moment Detection → 9:16 Export</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var lenBtns = document.querySelectorAll('.clip-len-btn');
+      lenBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lenBtns.forEach(function (b) {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-subtle', 'text-on-surface-muted');
+          });
+          btn.classList.remove('bg-surface-subtle', 'text-on-surface-muted');
+          btn.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      var modal = document.getElementById('demo-modal');
+      var openBtn = document.getElementById('watch-demo-btn');
+      var closeBtn = document.getElementById('close-demo-btn');
+      if (openBtn && modal && closeBtn) {
+        openBtn.addEventListener('click', function () { modal.hidden = false; });
+        closeBtn.addEventListener('click', function () { modal.hidden = true; });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) modal.hidden = true;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

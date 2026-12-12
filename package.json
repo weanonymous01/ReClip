@@ -1,0 +1,9 @@
+{
+  "name": "reclip-webapp",
+  "version": "1.0.0",
+  "description": "Reclip landing page web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
