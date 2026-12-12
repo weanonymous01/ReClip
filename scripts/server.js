@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PORT = Number(process.env.PORT) || 4173;
-const ROOT = __dirname;
+const ROOT = path.resolve(__dirname, '..');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -21,7 +21,7 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const reqPath = (req.url || '/').split('?')[0];
-  let safePath = reqPath === '/' ? '/index.html' : reqPath;
+  let safePath = reqPath === '/' ? '/index.html' : reqPath === '/favicon.ico' ? '/favicon.svg' : reqPath;
   if (!path.extname(safePath) && !safePath.endsWith('/')) {
     const htmlCandidate = path.resolve(ROOT, '.' + safePath + '.html');
     if (htmlCandidate.startsWith(ROOT) && fs.existsSync(htmlCandidate)) {
